@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <filter id="paper" filterUnits="userSpaceOnUse" x="-2" y="-2" width="244" height="244"
+          color-interpolation-filters="sRGB">
+    <feTurbulence x="0" y="0" width="240" height="240" type="fractalNoise"
+                  baseFrequency=".48 .7" numOctaves="3" seed="27" stitchTiles="stitch"/>
+    <!-- Wrap the outer pixels so the lighting samples across the tile edges. -->
+    <feTile x="-2" y="-2" width="244" height="244"/>
+    <feDiffuseLighting surfaceScale="1.18" diffuseConstant="1.08">
+      <feDistantLight azimuth="226" elevation="52"/>
+    </feDiffuseLighting>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.13" intercept=".023"/>
+      <feFuncG type="linear" slope="1.13" intercept=".023"/>
+      <feFuncB type="linear" slope="1.13" intercept=".023"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="240" height="240" filter="url(#paper)" opacity=".23"/>
+</svg>
